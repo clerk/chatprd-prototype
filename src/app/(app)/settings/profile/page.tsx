@@ -138,7 +138,6 @@ function Field({
   children,
 }: {
   label: string
-  /** Links the label to its input. Leave out for fields that aren't a single input. */
   id?: string
   className?: string
   children: ReactNode

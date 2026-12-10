@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-/* Layered so our unlayered CSS can theme the Clerk preview components. */
 @import "@clerk/nextjs/preview/styles.css" layer(components);
 
 @custom-variant dark (&:is(.dark *));
@@ -50,10 +49,8 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Clerk preview colors use light-dark(), which needs a color-scheme in scope. */
 :root {
   color-scheme: light;
-  /* ChatPRD tokens, read from app.chatprd.ai :root (HSL) */
   --background: hsl(0 0% 100%);
   --foreground: hsl(250 23% 5%);
   --card: hsl(0 0% 100%);
@@ -87,29 +84,18 @@
   --sidebar-border: hsl(0 0% 0% / 0.05);
   --sidebar-ring: hsl(313 66% 64%);
 
-  /* Clerk (Mosaic) tokens, fed from ChatPRD's. Mosaic declares its defaults on :root
-     inside layer(components), so these unlayered declarations win. Light mode only,
-     like the rest of the prototype. */
   --cl-color-page: var(--background);
   --cl-color-surface: var(--card);
-  --cl-color-neutral: var(--foreground);
+  --cl-color-neutral: rgb(103 75 116);
   --cl-color-foreground: var(--foreground);
   --cl-color-foreground-secondary: var(--muted-foreground);
   --cl-color-input-placeholder: var(--muted-foreground);
   --cl-color-border: var(--border);
-  /* Mosaic's fills (selected nav item, badges, icon frames) are neutral mixed toward
-     transparent, which loses ChatPRD's purple tint. Use their tinted solids instead. */
-  --cl-color-neutral-alpha-100: var(--accent);
-  --cl-color-neutral-alpha-200: var(--accent);
-  --cl-color-neutral-alpha-300: var(--sidebar-accent);
-  /* ChatPRD's primary actions ("Explore Pro") are magenta, not their near-black --primary. */
   --cl-color-brand: rgb(194 69 159);
   --cl-color-brand-foreground: var(--primary-foreground);
   --cl-color-negative: var(--destructive);
   --cl-color-ring: var(--ring);
 
-  /* Type scale measured on ChatPRD's billing page: 13px body, 15px card titles,
-     18px page titles. Mosaic's leading values are ratios, so they scale along. */
   --cl-text-sm-size: 13px;
   --cl-text-base-size: 15px;
   --cl-text-lg-size: 16px;
@@ -117,9 +103,6 @@
   --cl-text-2xl-size: 18px;
 }
 
-/* ChatPRD shows the plan as small muted text under the name, not as a pill.
-   Mosaic's Switcher renders avatar, label, badge and chevron as flex siblings, so a grid stacks
-   label over badge. Unlayered, so it beats Mosaic's layer(components) styles. */
 .cl-switcher-trigger {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -127,12 +110,10 @@
   row-gap: 0;
   text-align: left;
 }
-/* Fill the sidebar footer like ChatPRD's account row. */
 [data-sidebar="footer"] > .cl-switcher-trigger {
   flex: 1;
   min-width: 0;
 }
-/* The combined Switcher's avatar is the org (32px) with the user as a corner badge. */
 .cl-switcher-trigger > .cl-switcher-avatar {
   grid-row: 1 / span 2;
 }
@@ -158,15 +139,6 @@
   grid-row: 1 / span 2;
 }
 
-/* The sidebar's background is --accent, so Clerk fills inside it (the trigger's
-   hover and pressed states) step up to ChatPRD's sidebar hover tint to stay visible.
-   Derived tokens like --cl-color-neutral-subtle are resolved on :root and inherited
-   as values, so they're overridden here directly, not just their alpha inputs. */
-[data-sidebar="sidebar"] {
-  --cl-color-neutral-alpha-100: var(--sidebar-accent);
-  --cl-color-neutral-alpha-200: var(--sidebar-accent);
-  --cl-color-neutral-subtle: var(--sidebar-accent);
-}
 
 @layer base {
   * {

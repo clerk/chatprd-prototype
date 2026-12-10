@@ -24,7 +24,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               organizationProfileUrl: "/settings/team",
             }}
           >
-            {/* Contains app z-indexes so Clerk popups portaled to <body> stack above them. */}
             <div className="isolate min-h-full">
               <TooltipProvider>{children}</TooltipProvider>
             </div>

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
 
-/** Stand-in for routes the prototype hasn't built yet. */
 export function Placeholder({ title }: { title: string }): ReactNode {
   return (
     <div className="mx-auto max-w-3xl p-6">
