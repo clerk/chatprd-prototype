@@ -1,5 +1,6 @@
 "use client"
 
+import type { Plan } from "@/lib/billing"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
@@ -49,11 +50,7 @@ const accountMenuItems = [
   { id: "docs", label: "Docs", icon: <BookOpen className="size-4" />, href: "/settings/docs" },
 ]
 
-async function planBadge(): Promise<{ id: string; label: string }> {
-  return { id: "free-trial", label: "Free Trial" }
-}
-
-export function AppSidebar(): ReactNode {
+export function AppSidebar({ plan }: { plan: Plan }): ReactNode {
   const pathname = usePathname()
 
   return (
@@ -115,7 +112,7 @@ export function AppSidebar(): ReactNode {
       </SidebarContent>
 
       <SidebarFooter className="h-[60px] flex-row items-center border-t border-sidebar-border px-3">
-        <Switcher customMenuItems={accountMenuItems} triggerBadge={planBadge} />
+        <Switcher customMenuItems={accountMenuItems} triggerBadge={async () => plan} />
       </SidebarFooter>
     </Sidebar>
   )
