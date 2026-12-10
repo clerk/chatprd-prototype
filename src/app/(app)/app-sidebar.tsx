@@ -1,5 +1,6 @@
 "use client"
 
+import type { Plan } from "@/lib/billing"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
@@ -25,7 +26,6 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
-  SidebarGroupAction,
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
@@ -50,11 +50,7 @@ const accountMenuItems = [
   { id: "docs", label: "Docs", icon: <BookOpen className="size-4" />, href: "/settings/docs" },
 ]
 
-async function planBadge(): Promise<{ id: string; label: string }> {
-  return { id: "free-trial", label: "Free Trial" }
-}
-
-export function AppSidebar(): ReactNode {
+export function AppSidebar({ plan }: { plan: Plan }): ReactNode {
   const pathname = usePathname()
 
   return (
@@ -90,10 +86,9 @@ export function AppSidebar(): ReactNode {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SectionLabel>Projects</SectionLabel>
-          <SidebarGroupAction aria-label="New project" className="text-zinc-400">
-            <Plus />
-          </SidebarGroupAction>
+          <SectionHeader label="Projects">
+            <SectionAction label="New project" />
+          </SectionHeader>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton asChild className="h-[29.5px] text-[13px] text-zinc-400">
@@ -107,27 +102,41 @@ export function AppSidebar(): ReactNode {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SectionLabel>Chats</SectionLabel>
-          <span className="absolute top-3.5 right-9 flex items-center gap-0.5 text-[10px] font-semibold text-zinc-400">
-            ALL <ChevronDown className="size-3" />
-          </span>
-          <SidebarGroupAction aria-label="New chat" className="text-zinc-400">
-            <Plus />
-          </SidebarGroupAction>
+          <SectionHeader label="Chats">
+            <span className="flex items-center gap-0.5 text-[10px] font-semibold">
+              ALL <ChevronDown className="size-3" />
+            </span>
+            <SectionAction label="New chat" />
+          </SectionHeader>
         </SidebarGroup>
       </SidebarContent>
 
       <SidebarFooter className="h-[60px] flex-row items-center border-t border-sidebar-border px-3">
-        <Switcher customMenuItems={accountMenuItems} triggerBadge={planBadge} />
+        <Switcher customMenuItems={accountMenuItems} triggerBadge={async () => plan} />
       </SidebarFooter>
     </Sidebar>
   )
 }
 
-function SectionLabel({ children }: { children: ReactNode }): ReactNode {
+function SectionHeader({ label, children }: { label: string; children: ReactNode }): ReactNode {
   return (
-    <SidebarGroupLabel className="h-6 text-[10px] font-semibold tracking-wide text-zinc-400 uppercase">
+    <div className="flex h-6 items-center gap-2 pr-1 text-zinc-400">
+      <SidebarGroupLabel className="h-auto flex-1 text-[10px] font-semibold tracking-wide text-inherit uppercase">
+        {label}
+      </SidebarGroupLabel>
       {children}
-    </SidebarGroupLabel>
+    </div>
+  )
+}
+
+function SectionAction({ label }: { label: string }): ReactNode {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      className="flex size-5 items-center justify-center rounded-md hover:bg-sidebar-accent hover:text-sidebar-accent-foreground [&>svg]:size-4"
+    >
+      <Plus />
+    </button>
   )
 }

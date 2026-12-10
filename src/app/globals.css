@@ -91,6 +91,7 @@
   --cl-color-foreground-secondary: var(--muted-foreground);
   --cl-color-input-placeholder: var(--muted-foreground);
   --cl-color-border: var(--border);
+  --cl-color-border-subtle: var(--border);
   --cl-color-brand: rgb(194 69 159);
   --cl-color-brand-foreground: var(--primary-foreground);
   --cl-color-negative: var(--destructive);
