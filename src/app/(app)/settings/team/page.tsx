@@ -1,9 +1,5 @@
 import { auth } from "@clerk/nextjs/server"
-import {
-  CreateOrganization,
-  OrganizationProfileGeneralPanel,
-  OrganizationProfileMembersPanel,
-} from "@clerk/nextjs/preview"
+import { CreateOrganization, OrganizationProfileGeneralPanel } from "@clerk/nextjs/preview"
 import type { ReactNode } from "react"
 
 export default async function TeamPage(): Promise<ReactNode> {
@@ -24,7 +20,6 @@ export default async function TeamPage(): Promise<ReactNode> {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-12">
       <OrganizationProfileGeneralPanel />
-      <OrganizationProfileMembersPanel />
     </div>
   )
 }

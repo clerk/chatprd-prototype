@@ -1,11 +1,14 @@
 "use client"
 
+import { useAuth } from "@clerk/nextjs"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import type { ReactNode } from "react"
 import { cn } from "@/lib/utils"
 
-const tabs = [
+type Tab = { href: string; label: string; nested?: boolean }
+
+const tabs: Tab[] = [
   { href: "/settings/profile", label: "Profile" },
   { href: "/settings/prototypes", label: "Prototypes" },
   { href: "/settings/templates", label: "Templates" },
@@ -16,13 +19,17 @@ const tabs = [
   { href: "/settings/billing", label: "Billing" },
 ]
 
-export function SettingsTabs(): ReactNode {
+const teamTab: Tab = { href: "/settings/team", label: "Team", nested: true }
+
+export function SettingsTabs({ items, className }: { items?: Tab[]; className?: string }): ReactNode {
   const pathname = usePathname()
+  const { orgId } = useAuth()
+  const visible = items ?? (orgId != null ? [...tabs, teamTab] : tabs)
 
   return (
-    <nav className="flex border-b px-3.5">
-      {tabs.map((tab) => {
-        const active = pathname === tab.href
+    <nav className={cn("flex border-b px-3.5", className)}>
+      {visible.map((tab) => {
+        const active = pathname === tab.href || (tab.nested === true && pathname.startsWith(`${tab.href}/`))
         return (
           <Link
             key={tab.href}
