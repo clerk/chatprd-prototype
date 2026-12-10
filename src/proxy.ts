@@ -1,6 +1,5 @@
 import { clerkMiddleware } from "@clerk/nextjs/server"
 
-// Every page needs a signed-in user: the preview components render nothing when signed out.
 export default clerkMiddleware(async (auth) => {
   await auth.protect()
 })

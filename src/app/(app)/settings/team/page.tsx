@@ -6,10 +6,6 @@ import {
 } from "@clerk/nextjs/preview"
 import type { ReactNode } from "react"
 
-/**
- * ChatPRD's Team page: the active organization's settings, or a create form when the
- * personal account is active, like ChatPRD shows.
- */
 export default async function TeamPage(): Promise<ReactNode> {
   const { orgId } = await auth()
 

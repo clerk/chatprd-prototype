@@ -16,7 +16,6 @@ const tabs = [
   { href: "/settings/billing", label: "Billing" },
 ]
 
-/** Underlined route tabs under the settings header. */
 export function SettingsTabs(): ReactNode {
   const pathname = usePathname()
 
