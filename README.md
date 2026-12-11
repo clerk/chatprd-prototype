@@ -1,4 +1,4 @@
-# ChatPRD prototype
+# Clerk 🤝 ChatPRD - Clerk UI proof-of-concept
 
 An improved UI for the ChatPRD dashboard, built with Clerk's new components, which are in preview right now (`@clerk/nextjs/preview`). It covers the account, team and API keys pages, themed to match ChatPRD.
 
