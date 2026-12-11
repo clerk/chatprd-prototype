@@ -116,7 +116,8 @@
   flex: 1;
   min-width: 0;
 }
-.cl-switcher-trigger > .cl-switcher-avatar {
+.cl-switcher-trigger > .cl-switcher-avatar,
+.cl-switcher-trigger > .cl-avatar {
   grid-row: 1 / span 2;
 }
 .cl-switcher-trigger > .cl-switcher-trigger-label {
