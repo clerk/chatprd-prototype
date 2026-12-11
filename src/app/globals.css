@@ -116,6 +116,18 @@
   flex: 1;
   min-width: 0;
 }
+[data-sidebar="header"] > .cl-organization-switcher-trigger {
+  width: 100%;
+  border-radius: calc(var(--radius) - 2px);
+}
+[data-sidebar="header"] > .cl-organization-switcher-trigger > .cl-organization-switcher-trigger-label {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+[data-sidebar="header"] > .cl-organization-switcher-trigger > .cl-icon {
+  color: var(--muted-foreground);
+}
 .cl-switcher-trigger > .cl-switcher-avatar,
 .cl-switcher-trigger > .cl-avatar {
   grid-row: 1 / span 2;
