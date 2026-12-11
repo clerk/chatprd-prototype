@@ -104,7 +104,8 @@
   --cl-text-2xl-size: 18px;
 }
 
-.cl-switcher-trigger {
+.cl-switcher-trigger,
+.cl-user-button-trigger {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-content: center;
@@ -112,7 +113,8 @@
   row-gap: 0;
   text-align: left;
 }
-[data-sidebar="footer"] > .cl-switcher-trigger {
+[data-sidebar="footer"] > .cl-switcher-trigger,
+[data-sidebar="footer"] > .cl-user-button-trigger {
   flex: 1;
   min-width: 0;
 }
@@ -129,14 +131,18 @@
   color: var(--muted-foreground);
 }
 .cl-switcher-trigger > .cl-switcher-avatar,
-.cl-switcher-trigger > .cl-avatar {
+.cl-user-button-trigger > .cl-switcher-avatar,
+.cl-switcher-trigger > .cl-avatar,
+.cl-user-button-trigger > .cl-avatar {
   grid-row: 1 / span 2;
 }
-.cl-switcher-trigger > .cl-switcher-trigger-label {
+.cl-switcher-trigger > .cl-switcher-trigger-label,
+.cl-user-button-trigger > .cl-user-button-trigger-label {
   grid-column: 2;
   grid-row: 1;
 }
-.cl-switcher-trigger > .cl-badge {
+.cl-switcher-trigger > .cl-badge,
+.cl-user-button-trigger > .cl-badge {
   grid-column: 2;
   grid-row: 2;
   justify-self: start;
@@ -149,7 +155,8 @@
   line-height: 14px;
   height: auto;
 }
-.cl-switcher-trigger > .cl-icon {
+.cl-switcher-trigger > .cl-icon,
+.cl-user-button-trigger > .cl-icon {
   grid-column: 3;
   grid-row: 1 / span 2;
 }

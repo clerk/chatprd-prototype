@@ -113,7 +113,7 @@ export function AppSidebar({ plan }: { plan: Plan }): ReactNode {
       </SidebarContent>
 
       <SidebarFooter className="h-[60px] flex-row items-center border-t border-sidebar-border px-3">
-        <Switcher customMenuItems={accountMenuItems} triggerBadge={async () => plan} />
+        <Switcher mode="user" customMenuItems={accountMenuItems} triggerBadge={async () => plan} />
       </SidebarFooter>
     </Sidebar>
   )
