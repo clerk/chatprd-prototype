@@ -107,6 +107,7 @@
 .cl-switcher-trigger {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: center;
   column-gap: 0.5rem;
   row-gap: 0;
   text-align: left;
