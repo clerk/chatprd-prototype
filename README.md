@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clerk 🤝 ChatPRD - Clerk UI proof-of-concept
 
-## Getting Started
+An improved UI for the ChatPRD dashboard, built with [Clerk's new components](https://clerk.com/ui), which are in preview right now (`@clerk/nextjs/preview`). It covers the account, team and API keys pages, themed to match ChatPRD.
 
-First, run the development server:
+**Live:** https://chatprd-prototype.clerkstage.dev (sign in to look around)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What's in it
+
+| Page | Built with | Code |
+| --- | --- | --- |
+| [Settings › Account](https://chatprd-prototype.clerkstage.dev/settings/account) | `UserProfileProfilePanel` | [Link](https://github.com/clerk/chatprd-prototype/blob/efeb0c790890465e07077d21940767281c9f9577/src/app/%28app%29/settings/account/page.tsx#L5-L9) |
+| [Settings › Security](https://chatprd-prototype.clerkstage.dev/settings/security) | `UserProfileSecurityPanel` | [Link](https://github.com/clerk/chatprd-prototype/blob/efeb0c790890465e07077d21940767281c9f9577/src/app/%28app%29/settings/security/page.tsx#L5-L9) |
+| Settings › Team › [General](https://chatprd-prototype.clerkstage.dev/settings/team) / [Members](https://chatprd-prototype.clerkstage.dev/settings/team/members) | `OrganizationProfileGeneralPanel`, `OrganizationProfileMembersPanel` (`CreateOrganization` when no org is active) | [Link](https://github.com/clerk/chatprd-prototype/blob/efeb0c790890465e07077d21940767281c9f9577/src/app/%28app%29/settings/team/page.tsx#L8-L24) / [Link](https://github.com/clerk/chatprd-prototype/blob/efeb0c790890465e07077d21940767281c9f9577/src/app/%28app%29/settings/team/members/page.tsx#L13-L17) |
+| [Settings › API Keys](https://chatprd-prototype.clerkstage.dev/settings/api-keys) | `UserProfileAPIKeysPanel`, shown on the Pro plan; upsell on Free | [Link](https://github.com/clerk/chatprd-prototype/blob/efeb0c790890465e07077d21940767281c9f9577/src/app/%28app%29/settings/api-keys/page.tsx#L11-L14) |
+| [Settings › Billing](https://chatprd-prototype.clerkstage.dev/settings/billing) | Mock Free / Pro plans to toggle API key access | — |
+| Sidebar | `Switcher` | [Link](https://github.com/clerk/chatprd-prototype/blob/efeb0c790890465e07077d21940767281c9f9577/src/app/%28app%29/app-sidebar.tsx#L114-L116) |
+| Profile, Chats, Docs, Projects, Products, etc. | ChatPRD-style headers and empty states (placeholders) | — |
+
+The plan is a mock: upgrading or downgrading on the Billing page sets a `plan` cookie (`src/lib/billing.ts`). There's no real billing.
+
+## Run it
+
+1. Create a Clerk development instance with Organizations and API keys enabled.
+2. Add its keys to `.env.local`:
+
+   ```bash
+   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+   CLERK_SECRET_KEY=sk_test_...
+   ```
+
+3. Install and start:
+
+   ```bash
+   pnpm install
+   pnpm dev
+   ```
+
+Open http://localhost:3000 and sign in. Every route is protected and `/` redirects to `/settings/profile`.
+
+`@clerk/nextjs` is pinned to a snapshot build that ships the preview components.
+
+## Layout
+
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+src/
+  proxy.ts                 Clerk middleware (protects every route)
+  app/layout.tsx           ClerkProvider + UIProvider (profile URLs)
+  app/globals.css          Tailwind + --cl-* tokens mapping Clerk UI to ChatPRD's theme
+  app/(app)/               Sidebar shell, drive/products placeholders
+  app/(app)/settings/      Settings tabs and pages (account, security, team, api-keys, billing)
+  components/ui/           shadcn/ui primitives
+  lib/billing.ts           Mock plan (cookie)
+```
