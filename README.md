@@ -1,6 +1,6 @@
 # ChatPRD prototype
 
-A throwaway prototype of ChatPRD's settings area rebuilt on Clerk's clerk-ui v2 preview components (`@clerk/nextjs/preview`, aka Mosaic). It shows how the account, team and API keys pages could look and work if ChatPRD adopted them, themed to match ChatPRD.
+An improved UI for the ChatPRD dashboard, built with Clerk's new components, which are in preview right now (`@clerk/nextjs/preview`). It covers the account, team and API keys pages, themed to match ChatPRD.
 
 **Live:** https://chatprd-prototype.clerkstage.dev (sign in to look around)
 
