@@ -2,15 +2,17 @@
 
 A throwaway prototype of ChatPRD's settings area rebuilt on Clerk's clerk-ui v2 preview components (`@clerk/nextjs/preview`, aka Mosaic). It shows how the account, team and API keys pages could look and work if ChatPRD adopted them, themed to match ChatPRD.
 
+**Live:** https://chatprd-prototype.clerkstage.dev (sign in to look around)
+
 ## What's in it
 
 | Page | Built with |
 | --- | --- |
-| Settings › Account | `UserProfileProfilePanel` |
-| Settings › Security | `UserProfileSecurityPanel` |
-| Settings › Team › General / Members | `OrganizationProfileGeneralPanel`, `OrganizationProfileMembersPanel` (`CreateOrganization` when no org is active) |
-| Settings › API Keys | `UserProfileAPIKeysPanel`, shown on the Pro plan; upsell on Free |
-| Settings › Billing | Mock Free / Pro plans to toggle API key access |
+| [Settings › Account](https://chatprd-prototype.clerkstage.dev/settings/account) | `UserProfileProfilePanel` |
+| [Settings › Security](https://chatprd-prototype.clerkstage.dev/settings/security) | `UserProfileSecurityPanel` |
+| Settings › Team › [General](https://chatprd-prototype.clerkstage.dev/settings/team) / [Members](https://chatprd-prototype.clerkstage.dev/settings/team/members) | `OrganizationProfileGeneralPanel`, `OrganizationProfileMembersPanel` (`CreateOrganization` when no org is active) |
+| [Settings › API Keys](https://chatprd-prototype.clerkstage.dev/settings/api-keys) | `UserProfileAPIKeysPanel`, shown on the Pro plan; upsell on Free |
+| [Settings › Billing](https://chatprd-prototype.clerkstage.dev/settings/billing) | Mock Free / Pro plans to toggle API key access |
 | Sidebar | `Switcher` |
 | Profile, Chats, Docs, Projects, Products, etc. | ChatPRD-style headers and empty states (placeholders) |
 
