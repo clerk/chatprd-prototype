@@ -23,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               userProfileUrl: "/settings/account",
               organizationProfileUrl: "/settings/team",
             }}
+            experimental={{ newCreateOrganization: true, newInviteMembers: true }}
           >
             <div className="isolate min-h-full">
               <TooltipProvider>{children}</TooltipProvider>
