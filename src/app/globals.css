@@ -107,6 +107,7 @@
 .cl-switcher-trigger {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: center;
   column-gap: 0.5rem;
   row-gap: 0;
   text-align: left;
@@ -115,7 +116,8 @@
   flex: 1;
   min-width: 0;
 }
-.cl-switcher-trigger > .cl-switcher-avatar {
+.cl-switcher-trigger > .cl-switcher-avatar,
+.cl-switcher-trigger > .cl-avatar {
   grid-row: 1 / span 2;
 }
 .cl-switcher-trigger > .cl-switcher-trigger-label {
