@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@clerk/nextjs':
-        specifier: 7.13.0-snapshot.v20261210192708
-        version: 7.13.0-snapshot.v20261210192708(next@16.5.1(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 7.14.0
+        version: 7.14.0(next@16.5.1(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -205,34 +205,34 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@clerk/backend@3.37.1-snapshot.v20261210192708':
-    resolution: {integrity: sha512-MFu+siqLaWeR+Kleudvy+vtEiuBguZMpT56HluXlD3HGspTrA5yQzxT4AAjDztpqAT3brjjzcMxUFvbsRFUGfQ==}
+  '@clerk/backend@3.38.1':
+    resolution: {integrity: sha512-cVsS/SZxMX3kWUz8GFgI+G62Gqqj0oR1Yj68L29z+wRZfpv1KdtMAvUVWlh458r9PQrIjFqaMopGkHCmb3/1oA==}
     engines: {node: '>=20.9.0'}
 
-  '@clerk/mosaic@0.19.0-snapshot.v20261210192708':
-    resolution: {integrity: sha512-9GSAyO78+FnP7pk98y3FTej9kXPp8tx+TSwq1iJthc1MtpkvU7BmBHUiZt17EMUAojpNzNKZ3vwp9n4CopG0EQ==}
+  '@clerk/mosaic@0.20.0':
+    resolution: {integrity: sha512-bHYAoZW9EelJddqoBYv0HkJqnWff7ErrE+TFaiwYwmiqucTqNQ1vs6AdzUwTvi3M6KhVhE3C+9ojia65Ln26ng==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       react: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
       react-dom: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
 
-  '@clerk/nextjs@7.13.0-snapshot.v20261210192708':
-    resolution: {integrity: sha512-Ogm5hC10cxU7eFVPhQLr5ZDYEIprXhA7LDr2r1Azy4BsgzPz/EOWzAsktu20r1SEHAJsCG6dPOde3oWkVsPRKg==}
+  '@clerk/nextjs@7.14.0':
+    resolution: {integrity: sha512-iTC+ZRTaJTY4cxxc0TS8YBGvJ89bB3fUgmWOWqwMiiYLOBsezRQRJOryKTTlSfEjP4RHiIzgU4I43Rr5OTcmzw==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       next: ^15.2.8 || ^15.3.8 || ^15.4.10 || ^15.5.9 || ^15.6.0-0 || ^16.0.10 || ^16.1.0-0
       react: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
       react-dom: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
 
-  '@clerk/react@6.21.0-snapshot.v20261210192708':
-    resolution: {integrity: sha512-giTOW9NyunPuVVdXDLYFMunY+krRADCIVs0KHRQhT3YmVm7Ekkj66hKQaIKKyhh442XIoWcfDAOg3I2memLiLA==}
+  '@clerk/react@6.22.0':
+    resolution: {integrity: sha512-QQGe4EegCJo7MEZ9UtXP0AGIw0Zmoskksx2qDMSE3yqzesmn9LTTiecm9isLi/nXeclkKTFaLCX0BNlexldoCg==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       react: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
       react-dom: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
 
-  '@clerk/shared@4.53.1-snapshot.v20261210192708':
-    resolution: {integrity: sha512-SvppU5BO4ezQOOPMh+UPTs7TeXmdr3RjQol/gsganUyIMz1oEOkGQsAVH8SJVNsXB9qMTeqS39K9wNvX7L4UTg==}
+  '@clerk/shared@4.53.2':
+    resolution: {integrity: sha512-Y89yE05TzdrspL+w4JNwhH7gGGopFp3+ghamv5r57rW2XPz288VsQz9faIBeZkmU+H9hZpW/maXZ73jWv8uE/Q==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       react: ^18.0.0 || ~19.0.3 || ~19.1.4 || ~19.2.3 || ~19.3.0-0
@@ -3655,40 +3655,40 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@clerk/backend@3.37.1-snapshot.v20261210192708(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@clerk/backend@3.38.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/shared': 4.53.1-snapshot.v20261210192708(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/shared': 4.53.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       standardwebhooks: 1.4.2
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@clerk/mosaic@0.19.0-snapshot.v20261210192708(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@clerk/mosaic@0.20.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/shared': 4.53.1-snapshot.v20261210192708(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/shared': 4.53.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/react': 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@clerk/nextjs@7.13.0-snapshot.v20261210192708(next@16.5.1(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@clerk/nextjs@7.14.0(next@16.5.1(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/backend': 3.37.1-snapshot.v20261210192708(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@clerk/mosaic': 0.19.0-snapshot.v20261210192708(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@clerk/react': 6.21.0-snapshot.v20261210192708(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@clerk/shared': 4.53.1-snapshot.v20261210192708(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/backend': 3.38.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/mosaic': 0.20.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/react': 6.22.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/shared': 4.53.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next: 16.5.1(@babel/core@7.29.17)(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       server-only: 0.0.1
 
-  '@clerk/react@6.21.0-snapshot.v20261210192708(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@clerk/react@6.22.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/mosaic': 0.19.0-snapshot.v20261210192708(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@clerk/shared': 4.53.1-snapshot.v20261210192708(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/mosaic': 0.20.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/shared': 4.53.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@clerk/shared@4.53.1-snapshot.v20261210192708(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@clerk/shared@4.53.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@tanstack/query-core': 5.108.7
       dequal: 2.0.3
