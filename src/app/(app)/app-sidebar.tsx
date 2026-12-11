@@ -63,6 +63,7 @@ export function AppSidebar({ plan }: { plan: Plan }): ReactNode {
             <MessageSquarePlus className="size-4" />
           </div>
         </div>
+        <Switcher mode="organization" />
       </SidebarHeader>
 
       <SidebarContent>
